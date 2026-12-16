@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claimframe — One page in. Three ads out. Every number sourced.</title>
+  <meta name="description" content="Claimframe reads a product page, locks every claim to its exact source sentence, and turns the strongest three into short video ads with a public proof page.">
+  <meta name="theme-color" content="#0B0D0C">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/InterTight.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/fonts/InstrumentSerif-Italic.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/vendor/qrcode.js" defer></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body data-view="landing">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-head" id="site-head">
+    <a class="logo" href="/" data-link aria-label="Claimframe home">
+      <svg class="logo-mark" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#D8FF5C"/>
+        <path d="M17 27V17h10M37 17h10v10M47 37v10H37M27 47H17V37" fill="none" stroke="#0B0D0C" stroke-width="5" stroke-linecap="square"/>
+        <circle cx="32" cy="32" r="5" fill="#0B0D0C"/>
+      </svg>
+      <span>Claimframe</span>
+    </a>
+
+    <nav class="landing-nav" aria-label="Primary">
+      <a href="/#how">How it works</a>
+      <a href="/proof/demo-micron" data-link>Proof</a>
+      <a href="https://github.com/yfandev/claimframe" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+
+    <form class="studio-url" id="studio-form" novalidate>
+      <label class="sr-only" for="studio-url-input">Product page URL</label>
+      <span class="url-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l2.12-2.12a5 5 0 0 0-7.07-7.07L10.9 5"/><path d="M14 11a5 5 0 0 0-7.07 0L4.8 13.12a5 5 0 0 0 7.07 7.07l1.2-1.2"/></svg>
+      </span>
+      <input id="studio-url-input" name="url" type="url" spellcheck="false" autocomplete="off" placeholder="Paste a product page URL">
+      <button class="mini-btn" type="submit" id="studio-run-btn">Run</button>
+    </form>
+
+    <div class="head-actions">
+      <span class="mode-pill" title="This build serves a prepared demo from real pages captured on December 16, 2026.">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Prepared demo<span class="mode-date"> · Dec 16</span></span>
+      </span>
+      <a class="btn btn-small btn-ghost landing-cta" href="/studio" data-link>Open studio <span aria-hidden="true">→</span></a>
+      <a class="btn btn-small btn-ghost proof-link" href="/proof/demo-micron" data-link>Proof page <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ============================== LANDING ============================== -->
+    <section class="view view-landing" id="view-landing">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">AI video ads with receipts</p>
+          <h1>
+            <span class="line">One page in.</span>
+            <span class="line"><em>Three ads out.</em></span>
+            <span class="line">Every number sourced.</span>
+          </h1>
+          <p class="hero-sub">Paste a product page. Claimframe reads the page, locks every claim to the exact sentence that supports it, and turns the strongest three into short video ads.</p>
+
+          <form class="url-form" id="hero-form" novalidate>
+            <label class="sr-only" for="hero-url">Product page URL</label>
+            <span class="url-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l2.12-2.12a5 5 0 0 0-7.07-7.07L10.9 5"/><path d="M14 11a5 5 0 0 0-7.07 0L4.8 13.12a5 5 0 0 0 7.07 7.07l1.2-1.2"/></svg>
+            </span>
+            <input id="hero-url" name="url" type="url" inputmode="url" spellcheck="false" autocomplete="off" placeholder="Paste a product page URL" aria-describedby="hero-hint">
+            <button type="submit" class="btn btn-primary" id="hero-submit">Build the campaign <span aria-hidden="true">→</span></button>
+          </form>
+          <div class="hero-under">
+            <button class="chip-btn" type="button" id="use-demo">Run the Micron demo <span aria-hidden="true">↗</span></button>
+            <p class="micro" id="hero-hint">Prepared demo URL prefilled. Live runs need API keys.</p>
+          </div>
+          <p class="form-msg" id="hero-msg" role="alert" hidden></p>
+
+          <ul class="hero-stats" aria-label="What the demo checked">
+            <li><b data-stat="pages">5</b><span>pages read</span></li>
+            <li><b data-stat="verified">15</b><span>claims locked</span></li>
+            <li><b data-stat="dropped">4</b><span>claims dropped</span></li>
+            <li><b data-stat="rivals">4</b><span>rivals mapped</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-stage" aria-label="Preview of the prepared Micron demo campaign">
+          <div class="hero-glow" aria-hidden="true"></div>
+          <span class="hero-tag">Prepared demo · Micron</span>
+          <div class="hero-stack">
+            <div class="hero-card hero-card--back" aria-hidden="true">
+              <img src="/media/ads/ad-support-baked.jpg" alt="">
+            </div>
+            <div class="hero-phone">
+              <video id="hero-video" src="/media/ads/ad-cost-baked.mp4" poster="/media/ads/ad-cost-baked.jpg" muted loop autoplay playsinline preload="metadata" aria-label="Preview of the prepared Cost ad: No ongoing SaaS fees."></video>
+            </div>
+            <a class="float-card float-card--quote" href="/proof/demo-micron" data-link aria-label="Open the proof page for this quote">
+              <div class="float-head"><span class="tick" aria-hidden="true">✓</span> Exact quote found <span class="float-src">micronvending.com</span></div>
+              <blockquote>“Micron does not charge ongoing SaaS subscription fees for this AI vending machine.”</blockquote>
+              <figcaption><span>Claim lock · m-saas</span><span>checked Dec 16, 2026</span></figcaption>
+            </a>
+            <div class="float-card float-card--drop" aria-hidden="true">
+              <span class="cross">✕</span>
+              <div><b>Dropped</b><span>“Zero fees for payment processing”</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="how" id="how">
+        <div class="section-head">
+          <p class="eyebrow">How it works</p>
+          <h2>A research desk, a claim <em>lock</em>, and a studio.</h2>
+          <p>Most ad tools start with a prompt and hope. Claimframe starts with the page. If a sentence can’t be found, the claim does not ship.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-num">01 / READ</span>
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 12h6M9 16h4"/></svg>
+            </span>
+            <h3>Read the page — and its rivals.</h3>
+            <p>Web research pulls the product page, finds competing pages for the same machine, and keeps the exact sentences each one publishes.</p>
+            <span class="step-foot">5 pages read in the demo</span>
+          </li>
+          <li>
+            <span class="step-num">02 / LOCK</span>
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v2"/></svg>
+            </span>
+            <h3>Lock every claim to a sentence.</h3>
+            <p>Each claim is tested against the page text. Word-for-word matches become claim locks. Paraphrases and unsupported numbers get dropped, with the reason shown.</p>
+            <span class="step-foot">15 locked · 4 dropped in the demo</span>
+          </li>
+          <li>
+            <span class="step-num">03 / SHIP</span>
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>
+            </span>
+            <h3>Cut three ads. Publish the proof.</h3>
+            <p>The strongest open angles become 9:16 ads. Each one links to its quote on a public proof page, so a buyer can check the receipt before believing the ad.</p>
+            <span class="step-foot">3 ads · 1 public proof page</span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="closing">
+        <div>
+          <p class="eyebrow">See it end to end</p>
+          <h2>Read the ad. Then read <em>the receipt.</em></h2>
+        </div>
+        <div class="closing-actions">
+          <a class="btn btn-primary btn-lg" href="/studio" data-link>Open the studio <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost btn-lg" href="/proof/demo-micron" data-link>See the proof page</a>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================== STUDIO ============================== -->
+    <section class="view view-studio" id="view-studio" hidden>
+      <div class="studio">
+        <div class="studio-head">
+          <div>
+            <p class="eyebrow">Campaign studio · Prepared demo</p>
+            <h1 id="studio-title">Micron <em>AI Grab-and-Go.</em></h1>
+            <p class="studio-sub" id="studio-sub">Packaged snacks and drinks. 3–20°C cooling. Five shelf levels. <a id="studio-source-link" href="https://www.micronvending.com/ai-smart-vending-machine-for-snacks-and-drinks-with-grab-and-go-technology.html" target="_blank" rel="noopener">micronvending.com ↗</a></p>
+          </div>
+          <div class="studio-stats" aria-label="Campaign stats">
+            <div><b data-stat="pages">5</b><span>pages read</span></div>
+            <div><b data-stat="verified">15</b><span>claims locked</span></div>
+            <div><b data-stat="dropped">4</b><span>claims dropped</span></div>
+            <div><b data-stat="rivals">4</b><span>rivals mapped</span></div>
+          </div>
+        </div>
+
+        <div class="demo-banner" role="note">
+          <span class="banner-tag">Prepared demo</span>
+          <p>Real public pages captured <b>Dec 16, 2026</b>. The three clips are animated from Micron’s own photos, not Runware renders. No Glasser or Runware call runs in this build. Live re-check fetches each source page now and reports what it finds.</p>
+        </div>
+
+        <div class="studio-grid">
+          <aside class="panel panel-machine" aria-label="Your machine">
+            <div class="panel-head">
+              <span class="p-index">01</span>
+              <h2>Your machine</h2>
+              <span class="p-meta">FROM THE PAGE</span>
+            </div>
+
+            <div class="machine-card">
+              <div class="machine-card-top">
+                <span class="mc-brand">MICRON</span>
+                <span class="mc-chip">AI GRAB-AND-GO</span>
+              </div>
+              <img src="/media/micron-cut-2.png" alt="Micron AI grab-and-go vending machine, three-quarter view">
+              <div class="machine-card-bottom">
+                <span>W68 × D71 × H199 cm</span>
+                <span>3–20°C</span>
+              </div>
+            </div>
+
+            <div class="mini-title">
+              <h3>Claim locks from this page</h3>
+              <span id="maker-count">7 locked</span>
+            </div>
+            <ul class="claim-list" id="maker-claims"></ul>
+            <button class="claim-all" type="button" id="maker-all">View all 7 locked claims →</button>
+
+            <div class="machine-proof">
+              <div class="qr-tile" id="studio-qr" aria-label="QR code for the public proof page"></div>
+              <div>
+                <b>Take the proof with you.</b>
+                <p class="micro">Scan to open the public proof page.</p>
+                <a class="btn btn-small btn-primary" href="/proof/demo-micron" data-link>Open proof page <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </aside>
+
+          <section class="panel panel-ads" aria-label="The three ads">
+            <div class="panel-head">
+              <span class="p-index">02</span>
+              <h2>The three ads</h2>
+              <span class="p-meta">9:16 · 6 SEC LOOP</span>
+            </div>
+
+            <div class="ad-tabs" role="tablist" aria-label="Ad angles" id="ad-tabs"></div>
+
+            <div class="ad-workbench">
+              <div class="ad-player-wrap">
+                <div class="ad-glow" id="ad-glow" aria-hidden="true"></div>
+                <div class="ad-player" id="ad-player" role="tabpanel" aria-live="polite">
+                  <video id="ad-video" playsinline muted loop preload="metadata"></video>
+                  <div class="ad-overlay" id="ad-overlay"></div>
+                </div>
+                <p class="ad-caption"><span class="pulse-dot" aria-hidden="true"></span> Looping preview · 6s · muted</p>
+              </div>
+
+              <div class="ad-brief" id="ad-brief">
+                <div class="brief-top">
+                  <span class="angle-pill" id="brief-angle">Angle 01 · Cost</span>
+                  <span class="brief-index" id="brief-index">01 / 03</span>
+                </div>
+                <h3 id="brief-name">Ownership cost</h3>
+                <p class="brief-why" id="brief-why"></p>
+                <div class="locks" id="brief-locks"></div>
+                <div class="script-block">
+                  <div class="script-head">
+                    <span>SCRIPT · :15 READ</span>
+                    <button class="copy-inline" id="copy-script" type="button">Copy script</button>
+                  </div>
+                  <p id="brief-script"></p>
+                </div>
+                <div class="brief-actions">
+                  <a class="btn btn-primary" id="ad-download" href="#" download="claimframe-micron-cost.mp4">Download MP4 <span class="btn-meta">720×1280 · 6s</span></a>
+                  <a class="btn btn-ghost" href="/proof/demo-micron" data-link id="ad-proof-link">Proof page <span aria-hidden="true">↗</span></a>
+                </div>
+                <p class="brief-foot">Clips are prepared from Micron’s public photos. Live Runware rendering needs a key.</p>
+              </div>
+            </div>
+          </section>
+
+          <aside class="panel panel-evidence" aria-label="Why this wins">
+            <div class="panel-head">
+              <span class="p-index">03</span>
+              <h2>Why this wins</h2>
+              <span class="p-meta">EVIDENCE BOARD</span>
+            </div>
+            <p class="panel-lead">Four rival pages checked on the same day. Here is where they lead, and where this page can win. Tap any claim to read its exact sentence.</p>
+
+            <div class="rivals" id="rivals"></div>
+
+            <div class="lanes-head">
+              <h3>Open lanes</h3>
+              <span class="micro">for Micron</span>
+            </div>
+            <div class="lanes" id="lanes"></div>
+
+            <div class="ledger-cta">
+              <div>
+                <b><span data-stat="verified">15</span> locked · <span data-stat="dropped">4</span> dropped</b>
+                <span class="micro">Every claim is in the ledger.</span>
+              </div>
+              <button type="button" class="btn btn-small btn-outline" id="open-ledger">Open claim ledger <span aria-hidden="true">→</span></button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== PROOF PAGE ============================== -->
+    <section class="view view-proof" id="view-proof" hidden>
+      <div class="proof-wrap">
+        <header class="proof-hero">
+          <div>
+            <p class="eyebrow dark">Public proof page · Prepared demo</p>
+            <h1>What Micron’s page <em>actually says.</em></h1>
+            <p class="proof-sub">Three ads. Fifteen locked claims. Every quote was copied word for word from a public page captured on December 16, 2026. Check the receipt, then check the source yourself.</p>
+            <div class="proof-meta">
+              <div><span>Advertiser</span><b>Micron Vending</b></div>
+              <div><span>Product</span><b>AI Grab-and-Go Vending Machine</b></div>
+              <div><span>Pages checked</span><b>5 · 4 rivals</b></div>
+              <div><span>Live re-check</span><b id="proof-recheck-summary">Not run yet</b></div>
+            </div>
+            <div class="proof-actions">
+              <button type="button" class="btn btn-paper" id="proof-recheck-all">Re-check all 15 quotes live</button>
+              <a class="btn btn-paper-ghost" id="proof-source-link" href="https://www.micronvending.com/ai-smart-vending-machine-for-snacks-and-drinks-with-grab-and-go-technology.html" target="_blank" rel="noopener">Open the Micron page <span aria-hidden="true">↗</span></a>
+              <button type="button" class="btn btn-paper-ghost" id="copy-proof-link">Copy proof link</button>
+            </div>
+            <p class="proof-recheck-note" id="proof-recheck-note" role="status" aria-live="polite">Live re-check fetches each source page now. A changed page can make a quote disappear. Unreachable pages are reported, not hidden.</p>
+          </div>
+          <aside class="proof-qr" aria-label="Share this proof page">
+            <div class="qr-tile qr-tile--paper" id="proof-qr"></div>
+            <b>Scan to check the receipts.</b>
+            <span id="proof-host">/proof/demo-micron</span>
+          </aside>
+        </header>
+
+        <section class="proof-section" id="proof-ads-section">
+          <div class="proof-sec-head">
+            <span class="p-index">01</span>
+            <h2>The three ads</h2>
+            <p>Each ad carries one job and one source link. The downloadable MP4s have the captions and source baked in.</p>
+          </div>
+          <div class="proof-ads" id="proof-ads"></div>
+        </section>
+
+        <section class="proof-section" id="proof-claims-section">
+          <div class="proof-sec-head">
+            <span class="p-index">02</span>
+            <h2>Claims behind the ads</h2>
+            <p>These are the exact sentences from Micron’s page that each ad is built on.</p>
+          </div>
+          <div class="proof-claim-cards" id="proof-claim-cards"></div>
+        </section>
+
+        <section class="proof-section proof-two-col">
+          <div>
+            <h2>Other Micron claims locked</h2>
+            <div class="mini-list" id="proof-maker-extra"></div>
+          </div>
+          <div>
+            <h2>Rival pages checked</h2>
+            <div class="mini-list" id="proof-rivals-list"></div>
+          </div>
+        </section>
+
+        <section class="proof-section">
+          <div class="proof-sec-head">
+            <span class="p-index">03</span>
+            <h2>Why these three angles</h2>
+            <p>The gaps came from comparing the rival pages, not from guessing.</p>
+          </div>
+          <div class="proof-lanes" id="proof-lanes"></div>
+        </section>
+
+        <section class="proof-section proof-dropped">
+          <div class="proof-sec-head">
+            <span class="p-index">04</span>
+            <h2>What we dropped, and why</h2>
+            <p>These candidate claims did not survive an exact-quote check. They are not in any ad.</p>
+          </div>
+          <div class="drop-list" id="proof-dropped"></div>
+        </section>
+
+        <aside class="proof-truth" aria-label="What this proof page does and does not prove">
+          <div>
+            <h3>What this page proves</h3>
+            <p>These public pages published these exact words on December 16, 2026. Every quote can be opened at its source and re-checked live above.</p>
+          </div>
+          <div>
+            <h3>What it does not prove</h3>
+            <p>A claim on a seller’s page is not proof that it is true. Check price, terms and performance with the supplier before you buy.</p>
+          </div>
+          <div>
+            <h3>What is not live in this demo</h3>
+            <p>Research and ad rendering are prepared from real Micron pages and photos. No Glasser or Runware call runs in this build without API keys.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot" id="site-foot">
+    <div class="site-foot-inner">
+      <div class="foot-brand">
+        <a class="logo" href="/" data-link aria-label="Claimframe home">
+          <svg class="logo-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#D8FF5C"/>
+            <path d="M17 27V17h10M37 17h10v10M47 37v10H37M27 47H17V37" fill="none" stroke="#0B0D0C" stroke-width="5" stroke-linecap="square"/>
+            <circle cx="32" cy="32" r="5" fill="#0B0D0C"/>
+          </svg>
+          <span>Claimframe</span>
+        </a>
+        <p>Ads you can audit.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/#how">How it works</a>
+        <a href="/studio" data-link>Studio</a>
+        <a href="/proof/demo-micron" data-link>Proof</a>
+        <a href="https://github.com/yfandev/claimframe" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+      <p class="foot-note">A page publishing a claim is not proof that it is true. Claimframe shows exactly what the page says, word for word. This build is a prepared demo using real public pages captured on December 16, 2026. © 2026 Claimframe.</p>
+    </div>
+  </footer>
+
+  <!-- ============================== SOURCE DRAWER ============================== -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="source-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-claim" hidden>
+    <div class="drawer-head">
+      <span class="drawer-kicker" id="drawer-kicker">Maker claim</span>
+      <button class="icon-btn" id="drawer-close" type="button" aria-label="Close source details">✕</button>
+    </div>
+    <div class="drawer-body" id="drawer-body">
+      <h2 id="drawer-claim"></h2>
+      <div class="quote-card">
+        <span class="quote-label">Exact quote from the page</span>
+        <blockquote id="drawer-quote"></blockquote>
+        <p class="quote-context" id="drawer-context" hidden></p>
+      </div>
+      <dl class="source-meta">
+        <div><dt>Page</dt><dd id="drawer-title"></dd></div>
+        <div><dt>Source</dt><dd><a id="drawer-url" href="#" target="_blank" rel="noopener"></a></dd></div>
+        <div><dt>Locked</dt><dd><span class="tick" aria-hidden="true">✓</span><span id="drawer-locked">Dec 16, 2026 · exact text match</span></dd></div>
+      </dl>
+      <div class="recheck">
+        <div class="recheck-head">
+          <h3>Is it still there?</h3>
+          <span class="micro">LIVE FETCH</span>
+        </div>
+        <p class="micro recheck-copy">Re-check fetches the public page now and looks for this exact sentence. If the site blocks the request, we say so.</p>
+        <div class="recheck-actions">
+          <button type="button" class="btn btn-primary btn-small" id="recheck-btn">Re-check this quote</button>
+          <a class="btn btn-ghost btn-small" id="drawer-open" href="#" target="_blank" rel="noopener">Open source page <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="recheck-result" id="recheck-result" role="status" aria-live="polite"></div>
+      </div>
+      <div class="drawer-other" id="drawer-other" hidden>
+        <h3 class="micro">ALSO LOCKED ON THIS PAGE</h3>
+        <div class="drawer-other-list" id="drawer-other-list"></div>
+      </div>
+    </div>
+    <div class="drawer-foot"><span class="tick" aria-hidden="true">✓</span> Claimframe only locks what the page actually says.</div>
+  </aside>
+
+  <!-- ============================== CLAIM LEDGER ============================== -->
+  <div class="modal-wrap" id="ledger-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ledger-title">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">Claim ledger</p>
+          <h2 id="ledger-title">15 locked. 4 dropped.</h2>
+        </div>
+        <button class="icon-btn" id="ledger-close" type="button" aria-label="Close claim ledger">✕</button>
+      </div>
+      <p class="modal-sub" id="ledger-sub">A locked claim means the page says it, word for word. It does not mean the claim is true. Open any row to read the quote and re-check the live page.</p>
+      <div class="ledger-cols">
+        <section>
+          <h3><span>Locked claims</span><span id="ledger-locked-count"></span></h3>
+          <div class="ledger-list" id="ledger-locked"></div>
+        </section>
+        <section>
+          <h3><span>Dropped claims</span><span id="ledger-drop-count"></span></h3>
+          <div class="ledger-list" id="ledger-dropped-list"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div style="padding:24px;text-align:center;background:#D8FF5C;color:#0B0D0C;font-weight:600;">
+      Claimframe needs JavaScript to open the campaign studio. The public proof page is also part of this app.
+    </div>
+  </noscript>
+</body>
+</html>
