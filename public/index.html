@@ -203,6 +203,16 @@ dd.ok{color:var(--lime)}
 .nav-btns button.next{background:var(--lime);color:var(--lime-ink);border-color:var(--lime);font-weight:600}
 .nav-btns button:disabled{opacity:.35;cursor:default}
 
+/* scene 5: film */
+.scene.scene-film{padding:16px 28px 14px;overflow:hidden}
+.scene.scene-film.on{display:flex}
+.film-wrap{height:100%;width:100%;display:flex;flex-direction:column;gap:10px;min-height:0}
+.film-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.film-stage{position:relative;flex:1;min-height:0;min-width:0;display:flex;align-items:center;justify-content:center}
+.film-stage video{display:block;width:auto;height:auto;max-width:100%;max-height:100%;aspect-ratio:16/9;border-radius:16px;background:#000;border:1px solid var(--line2);box-shadow:0 40px 100px -40px rgba(0,0,0,.9);cursor:pointer}
+.film-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 24px;border-radius:999px;background:var(--lime);color:var(--lime-ink);font-weight:600;font-size:17px;border:1px solid var(--lime);cursor:pointer;box-shadow:0 18px 40px -10px rgba(0,0,0,.6);white-space:nowrap}
+.film-play:hover{filter:brightness(1.05)}
+.film-play.hide{display:none}
 @media (max-width:1250px){.stop .lbl{display:none}.rivals,.lanes{grid-template-columns:repeat(2,1fr)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -277,19 +287,18 @@ dd.ok{color:var(--lime)}
   <div class="lanes" id="lanes"></div>
 </section>
 
-<!-- 5 ADS (RUNWARE) -->
-<section class="scene" data-step="4" aria-label="Ads">
-  <div class="ads-head">
-    <div>
+<!-- 5 FOOTAGE (RUNWARE) -->
+<section class="scene scene-film" data-step="4" aria-label="Footage">
+  <div class="film-wrap">
+    <div class="film-head">
       <div class="lane runware"><b>RUNWARE</b><span>Image-to-video from Micron’s real product photos</span></div>
-      <h2>Three ads. <em>Click any green number.</em></h2>
-    </div>
-    <div style="text-align:right">
       <span class="status" data-status="runware"><i></i><span></span></span>
-      <p style="font-size:15px;color:var(--muted);margin-top:6px;max-width:40ch">The footage has no words in it. Claimframe draws every caption on top, tied to a locked claim.</p>
+    </div>
+    <div class="film-stage">
+      <video id="film" playsinline controls preload="metadata" data-src="/micron-cinema-wide.mp4" aria-label="Claimframe film for Micron"></video>
+      <button class="film-play" id="filmPlay" type="button">▶ Play film with sound</button>
     </div>
   </div>
-  <div class="ads" id="ads"></div>
 </section>
 
 <!-- 6 PROOF -->
@@ -331,7 +340,7 @@ const PIPELINE = {
 };
 
 /* ================== DATA (same claims as tools/build_campaign.py) ================== */
-const LIVE_SITE = "https://claimframe-m077na.freebuff.site";
+const LIVE_SITE = "https://claimframe.freebuff.site";
 const SAME_SITE = /freebuff\.site$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
 const BASE = SAME_SITE ? "" : LIVE_SITE;
 const MICRON = "https://www.micronvending.com/ai-smart-vending-machine-for-snacks-and-drinks-with-grab-and-go-technology.html";
@@ -425,25 +434,19 @@ $("#dropped").innerHTML = DROPPED.map(([c,dom,why])=>`<div class="drop"><div cla
 $("#rivals").innerHTML = RIVALS.map(r=>{const p=PAGES[r.page];return `<button class="rival" data-claim="${r.claim}"><div class="nm">${esc(p.name)}<span>${r.tag}</span></div><div class="big">${esc(r.lead)}</div><div class="note">${esc(r.note)}</div></button>`}).join("");
 $("#lanes").innerHTML = LANES.map(l=>`<div class="lanec ${l.kind}"><div class="k">${l.kind==='edge'?'Micron can prove':'Avoid'}</div><h4>${esc(l.title)}</h4><p>${esc(l.body)}</p>${l.to?`<div class="to">${l.to}</div>`:''}</div>`).join("");
 
-const parts = v => typeof v==="string" ? esc(v) : v.map(([t,id])=>id?`<span data-claim="${id}" tabindex="0" role="button">${esc(t)}</span>`:esc(t)).join("");
-$("#ads").innerHTML = ADS.map((a,i)=>`
-  <article class="ad">
-    <div class="ad-top"><span><b>0${i+1}</b> / ${a.angle}</span><span>9:16 · 6s</span></div>
-    <div class="phone" style="background:${a.theme}">
-      <div class="fallback">Footage loads from<br>/media/ads/ad-${a.id}.mp4</div>
-      <video src="${BASE}/media/ads/ad-${a.id}.mp4" poster="${BASE}/media/ads/ad-${a.id}-poster.jpg" muted loop autoplay playsinline onerror="this.remove()"></video>
-      <div class="shade"></div>
-      <div class="ov">
-        <div class="kick">MICRON · ${a.kicker}</div>
-        <div>
-          <div class="hook">${parts(a.hook)}</div>
-          <div class="sub">${parts(a.sub)}</div>
-          <button class="src" data-claim="${a.hook[0][1]}"><i></i>Source · micronvending.com</button>
-        </div>
-      </div>
-    </div>
-    <p class="ad-why">${esc(a.why)}</p>
-  </article>`).join("");
+/* ================== film (Footage tab) ================== */
+const film=$("#film"), filmPlay=$("#filmPlay");
+function filmSrc(){
+  if(!film.getAttribute("src")) film.src=BASE+film.dataset.src;
+  return film;
+}
+filmPlay.onclick=()=>{
+  const f=filmSrc(); f.muted=false;
+  const p=f.play(); if(p&&p.catch) p.catch(()=>{});
+};
+film.addEventListener("play",()=>filmPlay.classList.add("hide"));
+film.addEventListener("pause",()=>filmPlay.classList.remove("hide"));
+film.addEventListener("ended",()=>filmPlay.classList.remove("hide"));
 
 const proofUrl = `${LIVE_SITE}/proof/demo-micron`;
 $("#proofBtn").href = SAME_SITE ? "/proof/demo-micron" : proofUrl;
@@ -481,7 +484,13 @@ function go(n){
   $("#prev").disabled=step===0; $("#next").textContent=step===STEPS.length-1?"Start over ↺":"Next →";
   closeDrawer();
   if(step===1) replay();
-  if(step===4) $$(".phone video").forEach(v=>{v.currentTime=0;v.play().catch(()=>{})});
+  if(step===4){
+    const f=filmSrc();
+    f.pause(); f.currentTime=0;
+    filmPlay.classList.remove("hide");
+  } else {
+    film.pause();
+  }
   if(step===5) drawQR();
 }
 $("#form").addEventListener("submit",e=>{e.preventDefault();go(1)});
@@ -514,7 +523,7 @@ document.addEventListener("click",e=>{
   const g=e.target.closest("[data-go]"); if(g) go(+g.dataset.go);
 });
 document.addEventListener("keydown",e=>{
-  if(e.target.tagName==="INPUT") return;
+  if(["INPUT","TEXTAREA","VIDEO"].includes(e.target.tagName)) return;
   if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();go(step+1)}
   else if(e.key==="ArrowLeft") go(step-1);
   else if(/^[1-6]$/.test(e.key)) go(+e.key-1);
