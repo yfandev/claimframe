@@ -1,0 +1,16 @@
+{
+  "name": "claimframe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "One product page in. Three sourced video ads out.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "start": "wrangler dev",
+    "campaign": "python3 tools/build_campaign.py",
+    "check": "node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
