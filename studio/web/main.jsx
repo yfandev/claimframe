@@ -212,6 +212,15 @@ function App() {
     [error, fail] = useState(""),
     [photo, pick] = useState(0),
     [copied, copy] = useState("");
+  const [film, setFilm] = useState(null);
+  const [cinematic, showFilm] = useState(true);
+  const feature = r.id === "micron" && !proof && cinematic && film?.url;
+  useEffect(() => {
+    if (!proof)
+      api("cinema")
+        .then(setFilm)
+        .catch(() => setFilm(null));
+  }, []);
   const active = r.ads[index] || r.ads[0];
   const blocked = r.check && r.check.results[active.id] !== "Matched";
   const ad = blocked ? { ...active, quote: "Source needs review." } : active,
@@ -243,6 +252,9 @@ function App() {
         research: "Reading pages and locking quotes…",
         direct: "Rebuilding the shot list…",
         enhance: "Rendering motion → Nano Banana 3 → MAGI-2…",
+        cinema: opts.generate
+          ? "Generating missing takes and score, then rendering…"
+          : "Compositing four takes and mixing the score…",
         export: "Rendering vertical MP4…",
         check: "Checking live sources…",
       }[action],
@@ -250,6 +262,11 @@ function App() {
     fail("");
     try {
       const data = await api(action, { id: r.id, index, photo, ...opts });
+      if (action === "cinema") {
+        setFilm(data);
+        showFilm(true);
+        return;
+      }
       if (data.file) {
         const a = document.createElement("a");
         a.href = data.file;
@@ -313,7 +330,13 @@ function App() {
             <button
               className="primary"
               disabled={!!busy || !r.id || blocked}
-              onClick={() => run("export")}
+              onClick={() => {
+                if (!feature) return run("export");
+                const a = document.createElement("a");
+                a.href = feature;
+                a.download = "Micron-Cinema.mp4";
+                a.click();
+              }}
             >
               <Download />
               Export MP4
@@ -368,12 +391,58 @@ function App() {
               </button>
             </form>
           )}
-          <Preview
-            key={r.id + index}
-            r={r}
-            ad={ad}
-            inspect={() => open("Proof")}
-          />
+          {r.id === "micron" && !proof && film && (
+            <div
+              className="row"
+              style={{ flexWrap: "wrap", gap: 10, marginBottom: 14 }}
+            >
+              <button
+                className="border"
+                disabled={!film.url}
+                onClick={() => showFilm(!cinematic)}
+              >
+                {feature ? "Show concepts" : "Watch cinema · 16s"}
+              </button>
+              <small>4 MAGI-2 takes · MiniMax Music 2.6 · Gemini 3.8</small>
+              <button
+                className="primary"
+                disabled={!!busy}
+                onClick={() => {
+                  if (
+                    film.ready ||
+                    window.confirm(
+                      "Generate missing footage, narration and score via Runware? Estimated up to $1.85 for a fresh set.",
+                    )
+                  )
+                    run("cinema", { generate: !film.ready });
+                }}
+              >
+                {film.ready ? "Re-render cached takes" : "Generate cinema"}
+              </button>
+            </div>
+          )}
+          {feature ? (
+            <video
+              key={feature}
+              src={feature}
+              controls
+              playsInline
+              preload="metadata"
+              style={{
+                width: "100%",
+                height: "min(58vh,680px)",
+                background: "#030609",
+                borderRadius: 16,
+              }}
+            />
+          ) : (
+            <Preview
+              key={r.id + index}
+              r={r}
+              ad={ad}
+              inspect={() => open("Proof")}
+            />
+          )}
           <div className="row">
             <h3>
               Ad variants <small>{r.ads.length}</small>
@@ -385,7 +454,10 @@ function App() {
               <button
                 className={i === index ? "chosen" : ""}
                 key={i}
-                onClick={() => select(i)}
+                onClick={() => {
+                  showFilm(false);
+                  select(i);
+                }}
               >
                 <b>0{i + 1}</b>
                 <div>

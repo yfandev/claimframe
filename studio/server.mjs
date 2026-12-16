@@ -1,3 +1,4 @@
+import { generate, validate, ready, movie, mix } from "./cinema.mjs";
 import express from "express";
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
@@ -66,6 +67,18 @@ app.get("/api/status", (_, res) =>
 app.get("/api/run/:id", async (req, res) =>
   res.json(view(await read(req.params.id))),
 );
+app.get("/takes/:file", (req, res) => {
+  if (!/^shot[0-3]\.mp4$/.test(req.params.file)) return res.sendStatus(404);
+  res.sendFile(req.params.file, { root: path.resolve(".runs/cinema-v1") });
+});
+async function cinemaStatus() {
+  const stat = await fs.stat(".runs/media/" + movie).catch(() => null);
+  return {
+    ready: await ready(),
+    url: stat ? `/media/${movie}?v=${stat.mtimeMs}` : null,
+  };
+}
+app.get("/api/cinema", async (_, res) => res.json(await cinemaStatus()));
 let busy = false;
 app.post("/api/:action", async (req, res) => {
   if (busy)
@@ -90,6 +103,34 @@ app.post("/api/:action", async (req, res) => {
       return res.json(view(r));
     }
     const r = await read(id);
+    if (action === "cinema") {
+      validate(r);
+      if (!(await ready())) {
+        if (req.body.generate !== true || !process.env.RUNWARE_API_KEY)
+          throw Error("Missing takes. Confirm Runware generation first.");
+        await generate(r);
+      }
+      const serveUrl = await bundle({
+        entryPoint: path.resolve("src/index.ts"),
+      });
+      const inputProps = { base: `http://127.0.0.1:${port}/takes` };
+      const composition = await selectComposition({
+        serveUrl,
+        id: "MicronCinema",
+        inputProps,
+      });
+      await renderMedia({
+        serveUrl,
+        composition,
+        inputProps,
+        outputLocation: ".runs/cinema-v1/picture.mp4",
+        codec: "h264",
+        crf: 16,
+        concurrency: 3,
+      });
+      await mix();
+      return res.json(await cinemaStatus());
+    }
     if (action === "direct") {
       Object.assign(r, await orchestrate(r, brief), {
         id: randomUUID(),
@@ -209,14 +250,12 @@ app.post("/api/:action", async (req, res) => {
     }
     throw Error("Unknown operation");
   } catch (e) {
-    res
-      .status(400)
-      .json({
-        error: e.code
-          ? `Operation failed: ${e.code} ${e.parameter || ""}`
-          : e.message.slice(0, 230),
-        log,
-      });
+    res.status(400).json({
+      error: e.code
+        ? `Operation failed: ${e.code} ${e.parameter || ""}`
+        : e.message.slice(0, 230),
+      log,
+    });
   } finally {
     busy = false;
   }
